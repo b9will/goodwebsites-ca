@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Surface & Background */
+  --color-surface: #fbf9f4;
+  --color-surface-dim: #dcdad5;
+  --color-surface-variant: #e4e2dd;
+  --color-surface-container-low: #f5f3ee;
+  --color-surface-container: #f0eee8;
+  --color-surface-container-high: #eae8e3;
+  --color-surface-container-highest: #e4e2dd;
+  --color-surface-container-lowest: #ffffff;
+
+  /* Text */
+  --color-on-surface: #1b1c19;
+  --color-on-surface-variant: #4b4734;
+  --color-on-background: #1b1c19;
+
+  /* Primary — Signature Yellow */
+  --color-primary: #6c5e00;
+  --color-primary-fixed: #fee347;
+  --color-primary-fixed-dim: #e0c62b;
+  --color-primary-container: #f7dc41;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #6e6000;
+  --color-on-primary-fixed: #211b00;
+
+  /* Secondary — Sky Blue */
+  --color-secondary: #516070;
+  --color-secondary-fixed: #d5e4f8;
+  --color-secondary-container: #d5e4f8;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #576676;
+
+  /* Tertiary — Warm Peach */
+  --color-tertiary: #755935;
+  --color-tertiary-fixed: #ffddb7;
+  --color-tertiary-container: #fcd5a8;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #775b37;
+
+  /* Candy Colors */
+  --color-candy-mint: #d1fae5;
+  --color-candy-mint-text: #065f46;
+  --color-candy-coral: #fee2e2;
+  --color-candy-coral-text: #991b1b;
+  --color-candy-sky: #e0f2fe;
+  --color-candy-sky-text: #075985;
+  --color-candy-lavender: #f3e8ff;
+  --color-candy-lavender-text: #6b21a8;
+
+  /* Accent pastels */
+  --color-mint: #a8e6cf;
+  --color-lavender: #dcc0ff;
+
+  /* Error */
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  /* Outline */
+  --color-outline: #7d7761;
+  --color-outline-variant: #cec6ad;
+
+  /* Inverse */
+  --color-inverse-surface: #30312d;
+  --color-inverse-on-surface: #f3f1eb;
+  --color-inverse-primary: #e0c62b;
+
+  /* Font */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Border Radius */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-pill: 9999px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Selection */
+::selection {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-sans);
+}
+
+/* Gradient button utility */
+.btn-gradient {
+  background: linear-gradient(135deg, #fee347 0%, #f7dc41 100%);
+}
+
+/* Glassmorphism nav */
+.glass-nav {
+  background: rgba(251, 249, 244, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* Tonal dark background */
+.tonal-dark {
+  background-color: #09090b;
+}
+
+/* Blob morphing animation */
+.blob {
+  border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+  animation: morph 20s linear infinite alternate;
+}
+
+@keyframes morph {
+  0% { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+  100% { border-radius: 70% 30% 46% 54% / 30% 29% 71% 70%; }
+}
+
+/* Smiley rotation */
+.rotate-slow {
+  animation: rotate-slow 15s linear infinite;
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Material icon settings */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Footer link hover */
+.footer-link:hover {
+  color: #fee347;
+  transform: translateX(4px);
+}
+
+/* Display text sizing */
+.text-display {
+  font-size: 4.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .text-display {
+    font-size: 3rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
